@@ -1,0 +1,78 @@
+"use client";
+
+import Link from "next/link";
+
+import {
+  LayoutDashboard,
+  FileText,
+  User,
+} from "lucide-react";
+
+import { usePathname } from "next/navigation";
+
+const menus = [
+  {
+    label: "Dashboard",
+    href: "/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    label: "Applications",
+    href: "/applications",
+    icon: FileText,
+  },
+  {
+    label: "Profile",
+    href: "/profile",
+    icon: User,
+  },
+];
+
+export default function MobileBottomNav() {
+
+  const pathname =
+    usePathname();
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#DDEFE3] bg-white lg:hidden">
+
+      <div className="grid grid-cols-3">
+
+        {menus.map((item) => {
+
+          const active =
+            pathname === item.href;
+
+          const Icon =
+            item.icon;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`
+              
+              flex flex-col items-center justify-center gap-1 py-3 text-[11px] font-black
+              
+              ${
+                active
+                  ? "text-[#005F56]"
+                  : "text-[#94A3B8]"
+              }
+              
+            `}
+            >
+
+              <Icon className="h-5 w-5" />
+
+              {item.label}
+
+            </Link>
+          );
+        })}
+
+      </div>
+
+    </nav>
+  );
+}

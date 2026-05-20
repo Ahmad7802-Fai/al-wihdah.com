@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root{
+  --primary:#005F56;
+  --primary-dark:#014737;
+
+  --green:#0B8F55;
+  --green-soft:#35C979;
+  --mint:#57D69B;
+  --mint-light:#8EE0B4;
+
+  --bg:#F4FAF5;
+  --card:#FFFFFF;
+  --border:#DDEFE3;
+
+  --text:#0F172A;
+  --muted:#64748B;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.countries-slider {
+  animation: countries-scroll 28s linear infinite;
+}
+
+.countries-slider:hover {
+  animation-play-state: paused;
+}
+
+@keyframes countries-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes testimonials-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonials-slider {
+  display: flex;
+  width: max-content;
+  animation: testimonials-scroll 35s linear infinite;
+}
+
+.testimonials-slider:hover {
+  animation-play-state: paused;
+}
